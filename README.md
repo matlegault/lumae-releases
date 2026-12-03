@@ -130,6 +130,11 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 
 - **One timeline for everything**: clips, zooms, camera takes, narration, music and captions. Every
   lane moves, trims, splits (⌘B) and snaps by the same rules.
+- **Clips go where you put them.** Delete, trim or move one and nothing else shifts; the space plays
+  your background until you close it. Drag across tracks to select several things at once.
+- **Ripple edits when you want them**: delete, trim, close a gap or change a clip's speed and
+  everything after it moves along, with captions, narration, music and the camera kept in sync.
+  Choose which tracks follow.
 - **Cut, copy and paste** anything on the timeline, across lanes and between projects. A pasted
   recording keeps its drawn cursor and its clicks.
 - **Title cards.** Press T for a title with its own font (Default, Rounded, Serif or Mono), weight,
