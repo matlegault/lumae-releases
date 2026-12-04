@@ -188,7 +188,10 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 - **Freeze the screen while you choose**, to catch a tooltip or a hover state that would vanish
   as soon as you moved.
 - **Annotate** with arrows, lines, rectangles, ellipses, a pen, highlights, a spotlight, blur, text,
-  numbered steps and emoji stickers, measure anything with a ruler that clings to edges, and crop. None of it is painted onto the pixels, so every mark stays editable later.
+  numbered steps and emoji stickers. Measure with a ruler that clings to edges.
+- **Place a cursor on a screenshot** with the macOS arrow, pointing hand or text cursor, then
+  resize and rotate it. Rotate shapes, text, and other marks too. Crop the picture whenever you
+  need to. Every mark stays editable later.
 - **Frame a screenshot like a video**, on the same backgrounds, with padding, corners and shadow.
 - **Copy Image** (⇧⌘C) or **export a PNG** (⌘E) at the picture's own pixel density.
 
