@@ -132,6 +132,12 @@ moment now falls, since a mark sits in the lead-in that gets removed first. A fr
 is about 500 tokens at the default width; a six-frame grid costs about the same
 as one frame.
 
+Set a freeform mesh using `style.background.mesh.gradient` in `updateStyle` or
+`setClipStyle`. Supply two to eight `points`, each with its own UUID `id`, normalized
+top-left `position`, and sRGB `color`. Set `grain` and `drift` between 0 and 1. Drift
+repeats every 4 seconds of timeline time. Rendered stills use the requested
+timeline time.
+
 Set `style.cursor.clickSound` on `updateStyle` to one of the preset IDs in picker
 order: `click4`, `asmrMouse`, `click3`, `click2`, or `click1` (displayed as
 Click 1 through Click 5). Omit the field to turn it
@@ -248,10 +254,10 @@ reports no error. While
 their frames have to come from somewhere else: move them aside first, or film a window rather
 than a display.
 
-Lumae's own windows are listed with `isLumae: true` but refuse to be captured unless the
-`capture.allowsSelf` preference is on (`defaults write coderlife.Lumae capture.allowsSelf
--bool YES`); filming the editor is for making Lumae's own material, not something to stumble
-into.
+Turn on “Allow Lumae to capture its own windows” in Settings › General to record
+Lumae windows. With the setting on, `list_capture_targets` includes those windows
+with `isLumae: true`. The existing `-capture.allowsSelf YES` launch argument also
+enables the preference for that launch.
 
 **A caveat worth knowing before reading frames back.** ScreenCaptureKit stores a frame only
 where the picture changed, so a demo that sits still holds one frame for as long as nothing
