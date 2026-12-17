@@ -295,7 +295,7 @@ The full guide, with every tool, the recording loop and troubleshooting, is
 Recording, rendering, captions and transcription all run on your Mac; none of your work is uploaded.
 Lumae makes two kinds of network request: the daily update check, which reads a small feed from this
 repository, and anonymous usage statistics (counts, durations and choices, never names, paths,
-text or pixels), which you can turn off in **Settings › Privacy**. While an agent is connected they
+text or pixels), which you can turn off in **Settings › General › Privacy**. While an agent is connected they
 also note which tools it called and the one-line reason it gave for each; the
 [MCP guide](https://github.com/matlegault/lumae-releases/blob/main/docs/MCP.md#privacy) lists
 exactly what.
