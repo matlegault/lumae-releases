@@ -83,7 +83,7 @@ command with no arguments.
 | `trim_item` | Moves one edge of any item to a timeline time, kept inside its room, its media and its minimum length; the start edge of a clip, a narration segment or a piece of music shifts what plays along with it. |
 | `copy_items` | Copies items from one project into another — or elsewhere in the same one — bringing their media and, for a screen recording, its cursor and click data. The only way to carry a recording between projects with its interaction data intact: importing the file out of the other package copies the pixels and leaves the drawn cursor and `auto_zoom`'s clicks behind. Media the destination already holds is reused; anything that finds no room is reported rather than forced in. Each copied item is reported with its id and, for a zoom, the id of the clip it landed on, so it can be named straight back to `move_item` or `trim_item`. |
 | `auto_zoom` | Zooms where the recorded cursor clicked, like Zoom › Auto Zoom. |
-| `list_capture_targets` | The displays and on-screen windows that can be recorded, windows front to back, each with its id and its frame in points, plus `selfCaptureAllowed` — Lumae's own windows are left out of the list while it is off. |
+| `list_capture_targets` | The displays and on-screen windows that can be recorded or captured, windows front to back, each with its id and its frame in points, plus `selfCaptureAllowed` — Lumae's own windows are left out of the list while it is off. |
 | `start_recording` | Records a display, a window, or a rectangle of a display, into a new project or an existing one. Returns once capture is running, and reports what the options settled on. Microphone, camera and keystroke capture require explicit opt-in. Other settings follow the app's. |
 | `stop_recording` | Stops the recording and returns once its clip is in the project, with the clip's id and the resulting summary. `trimToContent` cuts the take down to what happened. A `warning` means the take landed but something filmed beside it found no room; the clip is good. Stopping while the countdown runs or the capture selector is open cancels it, and nothing is captured. The person at the machine can end the take from the HUD too: after Restart Take this stops the take that replaced it (cancelling it while it still counts down); after Discard Take nothing is running, it answers `not_recording`, and nothing landed. A project still called "Untitled Project" when its first recording lands takes the name of what it filmed, in the same undo step, and its package is renamed with it. |
 | `recording_state` | What the recorder is doing — idle, picking content, counting down, starting, recording, finalizing — with seconds captured so far. A take the person restarts from the HUD reads as starting until the next one counts down. Answered while a gesture is still running, so it can be polled throughout a take. |
@@ -96,9 +96,11 @@ command with no arguments.
 | `export_project` | Renders the video to a file under `~/Movies` and returns its path. H.264, HEVC, ProRes or GIF. `overwrite` replaces a file once the new one is complete, and never a folder or a package. |
 | `undo`, `redo` | Edit ▸ Undo and Redo for the project, or for a screenshot when given `screenshot`. |
 | `list_screenshots` | The screenshots in the library, open ones first (the frontmost is the default for the other screenshot tools), with ids, sizes and mark counts. |
-| `get_screenshot` | One screenshot: its picture's size in pixels, crop, look and marks in the shape `edit_screenshot` takes. `image: "picture"` adds the capture as a JPEG, `"result"` what Copy and Export make, with the origin and scale that map the image's pixels back to the picture's. Works for screenshots that are not open. |
+| `take_screenshot` | A still of a display, a window or an area, taken now into the library and returned like `get_screenshot`, with the picture when `image` asks. Its floating thumbnail always shows. |
+| `get_screenshot` | One screenshot: its picture's size in pixels, crop, look and marks in the shape `edit_screenshot` takes. `image: "picture"` adds the capture as a JPEG, `"result"` what Copy and Save make, with the origin and scale that map the image's pixels back to the picture's. Works for screenshots that are not open. |
 | `open_screenshot` | Opens a screenshot's window, by id or by the path of a `.lumaeshot` package. |
 | `edit_screenshot` | Marks, crop, background, frame and name, applied atomically as one undo step in the screenshot's window. |
+| `export_screenshot` | Writes the finished screenshot (crop, look and marks) as a full-size PNG under `~/Movies`, by `export_project`'s path rules, and returns its path. No window opens, and `overwrite` is needed to replace a file. |
 | `describe_commands` | The command reference: every command with an example. |
 | `get_more_tools` | Reports a gap: an agent calls it when nothing here does what it was asked, describing the capability it wanted. Nothing in Lumae changes; the description is recorded so the tools can grow towards what agents actually need. |
 
@@ -196,8 +198,15 @@ without a `style` gets the editor's default at the capture's scale. Commands app
 order and atomically, each seeing what the one before left. To aim a mark, look first:
 `get_screenshot` with `image: "picture"` and convert with the reply's `image` (picture
 pixel = origin + image pixel / scale). Editing a screenshot that is not open opens its
-window. A screenshot's background picture cannot be added from a file yet, and an agent
-cannot take a screenshot.
+window. A screenshot's background picture cannot be added from a file yet.
+
+`take_screenshot` names its target the way `start_recording` does, and there is no selector.
+Like a recording, it is never invisible at the Mac: the floating thumbnail shows for every
+one, even when Settings opens the editor after a capture, since an editor window could land
+over what the agent is working on. It starts with the look your own screenshots start with,
+leaves the clipboard alone, and leaves Lumae's windows out unless Lumae may capture itself.
+It is refused during a recording, and without the Screen Recording permission it fails with
+`screen_recording_denied`, as `start_recording` does.
 
 **Recording — Lumae films; the agent decides.** Nothing in the server chooses what to
 demonstrate or where to click. This is worth saying out loud, because the tools alone read as
@@ -262,7 +271,7 @@ are where they meant to talk and be seen, and an agent's take is not. An agent's
 apply to its own recording without saving over those settings.
 
 The Screen Recording permission is the app's, not the agent's. Without it `start_recording`
-fails with `screen_recording_denied` and Lumae shows its onboarding window, because an agent
+fails with `screen_recording_denied` and Lumae shows its setup window, because an agent
 cannot grant a macOS privacy permission on the user's behalf — ask the person at the machine.
 
 One trap belongs to display and area capture in particular: Lumae's own windows are left out
