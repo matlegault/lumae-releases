@@ -187,6 +187,9 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
   save it to a folder you choose, look at it with Quick Look, open it to annotate, rename it or
   swipe it away. Thumbnails stack until you dismiss them or close on their own after a while, and
   can follow the pointer to another display. Or have every capture open straight in the editor.
+- **Older screenshots, a scroll away**: scroll up on a thumbnail to go back through the ones before
+  it, each ready to copy, save or drag. To bring back one you put away, rest the pointer at
+  the edge of the screen where it went and click the small tab that comes out.
 - **Freeze the screen while you choose**, to catch a tooltip or a hover state that would vanish
   as soon as you moved.
 - **Annotate** with arrows, lines, rectangles, ellipses, a pen, highlights, a spotlight, blur, text,
@@ -194,8 +197,11 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 - **Place a cursor on a screenshot** with the macOS arrow, pointing hand or text cursor, then
   resize and rotate it. Rotate shapes, text, and other marks too. Crop the picture whenever you
   need to. Every mark stays editable later.
+- **Select several marks at once**: drag a box around them, Shift-click or Select All, then move,
+  restyle, reorder or delete them together. It works on annotations in a video too.
 - **Frame a screenshot like a video**, on the same backgrounds, with padding, corners and shadow.
-- **Copy Image** (⇧⌘C) or **export a PNG** (⌘E) at the picture's own pixel density.
+- **Copy Image** (⇧⌘C), **save a PNG** to your folder (⌘S) or anywhere else (⇧⌘S), at the
+  picture's own pixel density.
 
 ### Your projects
 
@@ -204,7 +210,7 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
   the Trash asks nothing, and Undo puts it back.
 - **Skim a project** by moving the pointer across its card.
 - **Drop a video** on the library to start a project with it, or a picture to annotate it, and
-  drag a screenshot out into any app.
+  drag one screenshot or a whole selection out into any app.
 - **New projects name themselves** after what their first recording filmed.
 
 ### Export
@@ -272,6 +278,7 @@ need to be running first: it launches in the background the first time your agen
 | **Edit** | `edit_project` (every edit the app can make, applied as one undo step), `remove_range`, `split_at`, `move_item`, `trim_item`, `add_zoom_at`, `auto_zoom`, `copy_items`, `import_media`, `undo`, `redo` |
 | **See** | `get_project` (the timeline with every click and mark), `render_frame`, `sample_frames`, `preview_edit` (what a change *would* look like, before it is made) |
 | **Finish** | `transcribe` (on-device, with word timings), `export_project` (H.264, HEVC, ProRes or GIF) |
+| **Screenshots** | `take_screenshot` (a display, a window or an area), `list_screenshots`, `get_screenshot`, `open_screenshot`, `edit_screenshot` (marks, crop, background), `export_screenshot` (a full-size PNG) |
 | **Projects** | `list_projects`, `open_project`, `create_project` |
 | **Guides** | `get_skill` (demo direction, recording and editing guides written for agents), `describe_commands` |
 
@@ -324,8 +331,8 @@ cannot be opened by an older one.
 | ⌘B | Split at the playhead |
 | ⌥⌘T | Add a caption at the playhead |
 
-The global shortcuts can be changed in **Settings › Shortcuts**, which can also hand macOS's own
-⇧⌘3, ⇧⌘4 and ⇧⌘5 to Lumae.
+Setup offers to put screenshots and recording on the Mac's own ⇧⌘3, ⇧⌘4 and ⇧⌘5 instead of ⌥⌘3,
+⌥⌘4 and ⌥⌘5. All of the global shortcuts can be changed in **Settings › Shortcuts**.
 
 ## FAQ
 
