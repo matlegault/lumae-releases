@@ -68,13 +68,14 @@ command with no arguments.
 
 | Tool | What it does |
 |---|---|
-| `get_skill` | Lumae's guides, one at a time: `demo-direction` (what to film and what to cut), `recording` (the capture loop, pacing, the traps), `editing` (the project model and the pass after a take) and `screenshots` (marking up a screenshot). Their names and one-line summaries are in the tool's own description, so choosing one costs no call. |
+| `get_skill` | Lumae's guides, one at a time: `demo-direction` (what to film and what to cut), `recording` (the capture loop, pacing, the traps), `editing` (the project model and the pass after a take), `scripting` (`run_script` by example), `motion` (zooms, cuts and pace that feel directed) and `screenshots` (marking up a screenshot). Their names and one-line summaries are in the tool's own description, so choosing one costs no call. |
 | `list_projects` | The open projects (frontmost first) and everything in the library, open ones included and flagged `isOpen`, with ids. Paths are reported through the sandbox symlink, so they read as `~/Movies/Lumae/…` rather than as a container, and a project's `path` follows its name — `renameProject` renames the `.lumae` package on disk too — so hold on to the id, not the path, across an edit. |
-| `get_project` | One project: a summary in seconds (clips with their timeline and media times, their fades, rate, whether each is a picture and where it departs from the video's look; zooms, captions, narration, music, camera takes with where each bubble lands on the canvas, assets) and the exact document the edit commands use. A pen stroke's points are counted in the summary (`{"pen": {"pointsBetween": N}}`) and listed in the document. Works for projects that are not open. |
+| `get_project` | One project: a summary in seconds (clips with their timeline and media times, their fades, rate, whether each is a picture and where it departs from the video's look; zooms, captions, narration, music, camera takes with where each bubble lands on the canvas, assets), the look, and where the person is (`editor`: playhead and selection). `include` picks sections `fromSeconds`/`toSeconds` a stretch and `text` the captions holding some words; the exact document comes with `include: ["document"]`. Fields at their ordinary value are left out. A read holds about 24,000 characters: a longer project comes as an outline, with `more` saying how much is left and where to read on. A pen stroke's points are counted in the summary (`{"pen": {"pointsBetween": N}}`) and listed in the document. Works for projects that are not open. |
 | `open_project` | Opens a project's window, by id or by the path of a `.lumae` package. |
 | `edit_project` | Applies edit commands atomically as one undo step. Every edit the app can make is a command: rename (`renameProject` makes the name one someone chose; `nameProjectAutomatically` replaces only a name the app gave, which `get_project`'s `nameIsAutomatic` reports, and is refused once anyone has named the project), the video's description (`setProjectDescription`, a short summary shown when it is shared; `get_project` reports it as `description`), canvas, look (and one clip's own look with `setClipStyle`: background, padding, corners or shadow that override the video's for that clip), one clip's crop (`setClipCrop`: the part of its recording's picture it shows, in the asset's pixels; its zoom centres and the clicks `get_project` reports are then fractions of the crop), title cards (`insertClip` with a clip carrying `title` — text, font, colour, alignment, a reveal split by line, word or letter that fades, slides, rises, blurs, scales or types in, and an exit — instead of `assetID`; `setClipTitle` changes one, replacing the whole title), insert/add/place/rearrange/delete/trim/split/replace clips (clips sit at times of their own and may leave gaps that show the background: `deleteClips`, `trimClip` and `placeClip` move nothing else, as in Premiere, while `insertClip` (before another clip), `rippleTimeline` and `setClipSpeed` move what follows (a faster clip pulls it back, leaving a gap only when it would land on something) — the clips and every sync-locked lane, `setLaneSyncLock` unlocking one), volume and mute, playback speed (`setClipSpeed`, 0.25…24, pitch kept; past 4× is for collapsing a long wait into a few seconds), zooms (a zoom sent without a `transition` inherits the video's `style.motion`; zoom and click times in the summary are already on the timeline, through the clip's rate), annotations (`addAnnotationBlock` and friends: blocks of marks — arrows, lines, rulers that label a length (points on a screen recording, pixels on other media), boxes, freehand pen strokes, highlights, spotlights, blurs, labels, step numbers, emoji stickers and cursor stamps, the screenshot editor's — over a stretch of a clip in its asset time, the marks in the clip's picture's pixels so zooms magnify them; `addAnnotation`, `updateAnnotation`, `removeAnnotations` and `reorderAnnotation` edit the marks of one block, `splitAnnotationBlock` makes marks appear in turn; marks are limited to stroke width 256 px, font size 1024 px, 1000 characters of text, steps 1–999, 5000 points a pen stroke, one emoji or symbol a sticker, 500 per block, and anchors within 20× the picture's longer side, and a refusal states the limit), narration (segments never overlap; they move, trim with `trimVoiceoverSegment`, split with `splitVoiceoverSegment` and fade with `setVoiceoverSegmentFades`, like music), music (`addMusicSegment` and friends: pieces on one track that never overlap, each with its own gain and fades; a piece may run past the last clip, and the video then runs on with it over the background; `updateMusicMix` sets the track's level and ducking under narration, `setMusicMuted` silences it), the camera (`addCameraSegment` and friends: takes on one lane that never overlap (one past the last clip lengthens the video, over the background), drawn as a bubble over the finished picture; `setCameraStyle` is the bubble every take follows — shape, size, which corner and how far in, stroke, shadow, mirroring — and `setCameraSegmentStyle` is one take's departures from it, an empty object following the video again), captions; `linkTakes`/`unlinkTakes` link camera and narration takes to a clip or part them — a recording's camera and voice land linked to its clip, and a linked take is moved, trimmed, cut, sped up and deleted with it by the clip's own commands (moving it alone is refused; trimming it is free). |
-| `preview_edit` | Validates commands and returns the result without changing anything. |
-| | Every tool that changes a project takes `summary: "brief"`, which reports the name, the duration and counts instead of the whole project — worth using during a run of edits, since the full summary repeats every zoom and caption back. |
+| `preview_edit` | Validates commands and returns what they would change without changing anything. |
+| `run_script` | Runs JavaScript that reads, computes and edits the project in one call, as one undo step. See below. |
+| | Every tool that changes a project replies with **what changed**: what was created (with ids), removed, altered (before → after) and moved, and any gap left behind. `summary: "full"` gives the whole project instead, `"brief"` counts. |
 | `import_media` | Video files become new clips at the end of the timeline. Audio files (mp3, m4a, wav, aiff) land on `lane`: `music`, after whatever is there and without fades (`setMusicSegmentFades` adds them; a piece takes its whole file, and the video runs on with it past the last clip, so trim its end to where the picture ends when it should stop there), or `narration`, which is where a spoken track belongs and carries no fades because a line that fades in has lost its first word. Images (png, jpeg, heic, tiff, webp) go where `images` says: the video's background by default, or `clip` to put each picture on the timeline as a still — an opening or closing card, five seconds long until `trim_item` on its end with `ripple` says otherwise (a plain trim leaves a gap or needs room). |
 | `split_at` | Cuts whatever plays at a timeline time, or, given `kind` and `id`, that clip, annotation block (with its `clipID`), camera take, narration segment, piece of music or caption (zooms are not split). |
 | `remove_range` | Cuts a span of timeline time out and closes the gap: clips inside it go, a clip straddling an edge is trimmed, one containing the whole span is split. Captions, narration, music and camera takes on sync-locked lanes lose what they laid over the span and everything after is pulled back, so the edit stays in sync — the way to cut dead air, delete a clip without leaving a gap, or close a gap; zooms, annotation blocks and the takes linked to a clip travel with it, a linked voice losing exactly the words cut from its clip. `ranges` cuts several at once, last first, so the times stay right. |
@@ -83,7 +84,7 @@ command with no arguments.
 | `trim_item` | Moves one edge of any item to a timeline time, kept inside its room, its media and its minimum length; the start edge of a clip, a narration segment or a piece of music shifts what plays along with it. |
 | `copy_items` | Copies items from one project into another — or elsewhere in the same one — bringing their media and, for a screen recording, its cursor and click data. The only way to carry a recording between projects with its interaction data intact: importing the file out of the other package copies the pixels and leaves the drawn cursor and `auto_zoom`'s clicks behind. Media the destination already holds is reused; anything that finds no room is reported rather than forced in. Each copied item is reported with its id and, for a zoom, the id of the clip it landed on, so it can be named straight back to `move_item` or `trim_item`. |
 | `auto_zoom` | Zooms where the recorded cursor clicked, like Zoom › Auto Zoom. |
-| `list_capture_targets` | The displays and on-screen windows that can be recorded or captured, windows front to back, each with its id and its frame in points, plus `selfCaptureAllowed` — Lumae's own windows are left out of the list while it is off. |
+| `list_capture_targets` | The displays and on-screen windows that can be recorded or captured, windows front to back, each with its id and its frame in points, plus `selfCaptureAllowed` — Lumae's own windows are left out of the list while it is off, and `gesturesRefused` when macOS does not let Lumae move the pointer, with who can allow it. |
 | `start_recording` | Records a display, a window, or a rectangle of a display, into a new project or an existing one. Returns once capture is running, and reports what the options settled on. Microphone, camera and keystroke capture require explicit opt-in. Other settings follow the app's. |
 | `stop_recording` | Stops the recording and returns once its clip is in the project, with the clip's id and the resulting summary. `trimToContent` cuts the take down to what happened. A `warning` means the take landed but something filmed beside it found no room; the clip is good. Stopping while the countdown runs or the capture selector is open cancels it, and nothing is captured. The person at the machine can end the take from the HUD too: after Restart Take this stops the take that replaced it (cancelling it while it still counts down); after Discard Take nothing is running, it answers `not_recording`, and nothing landed. A project still called "Untitled Project" when its first recording lands takes the name of what it filmed, in the same undo step, and its package is renamed with it. |
 | `recording_state` | What the recorder is doing — idle, picking content, counting down, starting, recording, finalizing — with seconds captured so far. A take the person restarts from the HUD reads as starting until the next one counts down. Answered while a gesture is still running, so it can be polled throughout a take. |
@@ -91,8 +92,10 @@ command with no arguments.
 | `mark_moment` | Names what is happening in the running recording and timestamps it, for the edit afterwards. |
 | `transcribe` | Every spoken word with its timeline timing, on-device. Optionally writes the captions. |
 | `create_project` | An empty project in the library, opened. `start_recording` makes one on its own when no project is named. |
-| `render_frame` | Shows a frame as an image: the composed picture the export would show, or the raw recording. |
-| `sample_frames` | Several frames in one labelled grid, to survey a project cheaply. |
+| `render_frame` | Shows a frame as an image: the composed picture the export would show, with where the picture, zoom, cursor, clicks, caption and camera are in it, or the raw recording. `region` looks closely at a part. |
+| `sample_frames` | Several frames in one labelled grid, to survey a project cheaply, or to watch one cut or zoom with `fromSeconds` and `toSeconds`. |
+| `check_project` | Measures what a frame cannot show: clicks a zoom hides or is late for, captions too fast to read or under the camera, dead air, gaps, framing that jumps at a cut, a camera that pulls out only to go back in, crowded narration, sound past full scale or too quiet, music as loud as the voice. Each finding has its time and, where one would settle it, the call to make. Advice; nothing is refused for one. Past six of a kind they are counted. |
+| `measure_sound` | The exported mix in numbers: loudness, levels, silences, clipping, the music's beats and how far each moment is from a sound. |
 | `export_project` | Renders the video to a file under `~/Movies` and returns its path. H.264, HEVC, ProRes or GIF. `overwrite` replaces a file once the new one is complete, and never a folder or a package. |
 | `undo`, `redo` | Edit ▸ Undo and Redo for the project, or for a screenshot when given `screenshot`. |
 | `list_screenshots` | The screenshots in the library, open ones first (the frontmost is the default for the other screenshot tools), with ids, sizes and mark counts. |
@@ -101,7 +104,7 @@ command with no arguments.
 | `open_screenshot` | Opens a screenshot's window, by id or by the path of a `.lumaeshot` package. |
 | `edit_screenshot` | Marks, crop, background, frame and name, applied atomically as one undo step in the screenshot's window. |
 | `export_screenshot` | Writes the finished screenshot (crop, look and marks) as a full-size PNG under `~/Movies`, by `export_project`'s path rules, and returns its path. No window opens, and `overwrite` is needed to replace a file. |
-| `describe_commands` | The command reference: every command with an example. |
+| `describe_commands` | The command reference: a line on each command, or, given names, their schemas with an example. |
 | `get_more_tools` | Reports a gap: an agent calls it when nothing here does what it was asked, describing the capability it wanted. Nothing in Lumae changes; the description is recorded so the tools can grow towards what agents actually need. |
 
 Clockwise annotation rotation is optional `rotationDegrees` on the mark. A cursor
@@ -109,8 +112,12 @@ stamp uses `"kind": {"cursor": {"pointer": "arrow"}}` and takes its size from th
 box between `start` and `end`. The styles are `arrow`, `touch`, `macOSArrow`, `macOSPointer` (the pointing
 hand), and `macOSIBeam` (the text cursor).
 
-Agents do not need a project id when only one editor window is open; the
-frontmost one is the default. Editing a project that is not open opens it, and
+An agent that names no project or screenshot means the one it has been working on, and at
+first the frontmost: opening another while an agent works does not send its edits there. When
+it last changed one project and last looked at another, an edit, a preview or an export that names
+neither is refused, a read means the one it looked at, and `undo` the one it changed.
+Several agents can work at once: one's script, export or check does not hold up another's calls.
+Replies name the project, and the one in front when that is another. Editing a project that is not open opens it, and
 so does editing one that is open without a window — a project the menu bar is
 recording into, say — since an edit there could not be undone. While such a
 project is still being recorded into, the edit is refused instead: a window
@@ -122,9 +129,28 @@ and what is allowed — inside edit commands too — rather than quietly ignored
 a misspelled `centre` is an error, not a zoom at the default centre. Calls sent
 without waiting for each other are applied in the order they were sent.
 
+**Writing edits.** Times are plain seconds, as `get_project` gives them, and a span is a
+`start` with an `end` or a `duration`. The `patch…` commands (`patchStyle`, `patchClipStyle`,
+`patchTitle`, `patchZoom`, `patchCaption`, `patchAnnotation`, `patchCameraSegmentStyle`) change
+the fields they name and keep the rest, `null` taking an optional one away. Something a call
+creates can be named, `"id": "$intro"`, and used by that name later in the same call. When
+commands are wrong, every problem is reported at once, each with its command.
+
+**Scripts.** `run_script` takes an `async (lumae) => { … }`. `lumae.project()`, `apply()`,
+`check()`, `frame()`, `sound()` and the shortcuts (`removeRange`, `addZoomAt`, …) are the tools
+themselves, with their rules and messages. A script works on a copy: when it finishes, all it
+did lands as one undo step; if it throws, runs past its time (30 s, 60 at most) or uses too
+much memory, nothing changes. If you edit the project while one runs, your edit stands and the
+script's are refused. `dryRun` shows what it would do. Scripts run in a separate sandboxed
+process with no files and no network, so one that never ends is stopped without the editor noticing.
+
+**Following along.** With `reveal`, `edit_project` and `run_script` move the playhead to what
+changed and select it in the project's window, unless Lumae is in front and that window is the
+one you are in, or it is playing.
+
 **Skills.** What a tool schema cannot say — how long to hold a caption, why a
 click can land on the wrong window, what makes a demo worth watching — lives in
-three guides an agent reads with `get_skill`. The server's opening instructions
+guides an agent reads with `get_skill`. The server's opening instructions
 are kept short and only point at them, since clients cut long instructions off,
 so an agent gets the whole of a guide when it asks for one.
 
@@ -155,9 +181,7 @@ Set `style.keyboardSound` on `updateStyle` to `keyboard1`, `keyboard2`, or
 keystroke timing. New recordings capture this by default when Lumae has Input
 Monitoring permission. For an MCP recording, send `options.capturesKeystrokes: true`
 to opt in for that take. The result reports whether keyboard capture started.
-Sound selections can be changed independently through `edit_project`: copy the full
-`project.style` from `get_project`, change the desired sound field and send it as
-`updateStyle`. Remove just that field to turn the sound off.
+Sound selections can be changed on their own with `patchStyle`, `null` turning one off.
 
 **Exporting.** `export_project` writes the video through the same pipeline as
 the Export sheet, but not to the same places. An agent's write has no save panel
