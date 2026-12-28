@@ -275,8 +275,8 @@ need to be running first: it launches in the background the first time your agen
 | | Tools |
 |---|---|
 | **Record** | `list_capture_targets`, `start_recording`, `recording_state`, `stop_recording` (optionally trimmed to what happened), `perform_gesture` (moves, clicks, drags, scrolls and types with a person's pacing, on camera), `mark_moment` (labels a beat as it happens) |
-| **Edit** | `edit_project` (every edit the app can make, applied as one undo step), `remove_range`, `split_at`, `move_item`, `trim_item`, `add_zoom_at`, `auto_zoom`, `copy_items`, `import_media`, `undo`, `redo` |
-| **See** | `get_project` (the timeline with every click and mark), `render_frame`, `sample_frames`, `preview_edit` (what a change *would* look like, before it is made) |
+| **Edit** | `edit_project` (every edit the app can make, applied as one undo step), `remove_range`, `split_at`, `move_item`, `trim_item`, `add_zoom_at`, `auto_zoom`, `copy_items`, `import_media`, `undo`, `redo`, and `run_script` (many edits worked out in one go, as one undo step) |
+| **See** | `get_project` (the timeline with every click and mark), `render_frame`, `sample_frames`, `preview_edit` (what a change *would* look like, before it is made), `check_project` (what a viewer would trip over, with a fix where there is one), `measure_sound` (loudness, levels, silences and beats) |
 | **Finish** | `transcribe` (on-device, with word timings), `export_project` (H.264, HEVC, ProRes or GIF) |
 | **Screenshots** | `take_screenshot` (a display, a window or an area), `list_screenshots`, `get_screenshot`, `open_screenshot`, `edit_screenshot` (marks, crop, background), `export_screenshot` (a full-size PNG) |
 | **Projects** | `list_projects`, `open_project`, `create_project` |
