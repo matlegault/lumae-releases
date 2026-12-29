@@ -190,6 +190,8 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 - **Older screenshots, a scroll away**: scroll up on a thumbnail to go back through the ones before
   it, each ready to copy, save or drag. To bring back one you put away, rest the pointer at
   the edge of the screen where it went and click the small tab that comes out.
+- **Recent captures from any app** (⌥⌘7): a strip across the top of the screen with your latest
+  screenshots and video projects. Open, copy, save, rename or drag one out, then carry on.
 - **Freeze the screen while you choose**, to catch a tooltip or a hover state that would vanish
   as soon as you moved.
 - **Annotate** with arrows, lines, rectangles, ellipses, a pen, highlights, a spotlight, blur, text,
@@ -320,6 +322,7 @@ cannot be opened by an older one.
 | ⌥⌘4 | Screenshot of an area or a window (Space picks a window) |
 | ⌥⌘5 | Start or stop a recording |
 | ⌥⌘6 | Record an area |
+| ⌥⌘7 | Show or hide recent captures |
 | ⌃ added to ⌥⌘3 or ⌥⌘4 | Copy the screenshot to the clipboard |
 | Space, ⌘C, ⌘S, ⌘E, ⌘⌫ | On a screenshot's thumbnail: Quick Look, copy, save, edit, move to the Trash |
 | Arrows (⇧ for ten) | Nudge a recording's area before Record |
