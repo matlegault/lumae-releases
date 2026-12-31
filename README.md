@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matlegault/lumae-releases/releases/latest"><img src="https://raw.githubusercontent.com/matlegault/lumae-releases/main/docs/images/lumae-mac-screen-recorder-editor.jpg" alt="Lumae's editor on a Mac: a screen recording of a deploy console framed on a painted background, with automatic zooms, narration and captions on the timeline below"></a>
+  <a href="https://github.com/matlegault/lumae-releases/releases/latest"><img src="https://raw.githubusercontent.com/matlegault/lumae-releases/main/docs/images/lumae-mac-screen-recorder-editor.jpg" alt="Lumae's editor on a Mac, in Dark Mode: a captioned screen recording of a deploy console framed on a foggy blue-grey background, its frame settings beside it, and zooms, narration and captions on the timeline below"></a>
 </p>
 
 ---
@@ -233,7 +233,7 @@ it happens live in the editor window, it is one step in **Edit › Undo**, and i
 else.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/matlegault/lumae-releases/main/docs/images/lumae-mcp-server-claude-code.jpg" alt="Claude Code editing a Lumae project over MCP: it opens a recording, previews its changes, then trims the dead air, adds five zooms from the recorded clicks and writes a caption, each as its own undo step, while the Lumae editor shows the result">
+  <img src="https://raw.githubusercontent.com/matlegault/lumae-releases/main/docs/images/lumae-mcp-server-claude-code.jpg" alt="Claude Code editing a Lumae project over MCP: it opens a recording, previews its changes, then trims the dead air, adds five zooms from the recorded clicks and writes a caption, each as its own undo step, while the Lumae editor, in Light Mode, shows the result beside it">
 </p>
 
 Things you can ask for:
