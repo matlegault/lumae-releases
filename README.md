@@ -146,6 +146,8 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 - **Annotate the video** (A) with the screenshot editor's arrows, lines, rulers, boxes, pen, highlights,
   spotlight, blur, labels, numbered steps and emoji stickers. Marks sit in blocks on their own lane, fade in and out, and zoom with
   what they point at.
+- **Room for the video or for the tracks.** Drag the timeline's top edge to make it shorter, and hold
+  Space and drag to slide it around.
 - **Watch it full screen** (F) with a player's controls, to judge the cut as your viewers will.
 - **Crop a clip after recording it** (C): free, to the canvas, the original shape, 16:9, 4:3 or
   square. Its zooms keep looking at the same thing, and one click gives the same crop to the other
@@ -158,7 +160,8 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 
 - **Put the recording on a colour, a gradient, one of more than fifty bundled pictures, or an image
   of your own.** Lumae remembers the one you used last, keeps the pictures you add, and saves the
-  colours and gradients you mix so every project and screenshot can use them again.
+  colours and gradients you mix so every project and screenshot can use them again. Pick a colour
+  beside what you are colouring, by eye, by hex value or with an eyedropper.
 - **Build an animated mesh gradient.** Start from one of twelve palettes or shuffle for a new
   variation. Move and recolor points, add grain or drift, and save your mesh to use it again.
 - **Padding, shadow and corner radius**, with corners matched to the recorded window's own, so the
@@ -213,6 +216,7 @@ checks right away. Homebrew leaves an installed copy alone, so the app stays the
 - **Skim a project** by moving the pointer across its card.
 - **Drop a video** on the library to start a project with it, or a picture to annotate it, and
   drag one screenshot or a whole selection out into any app.
+- **Light or Dark**, or whatever the rest of your Mac is set to.
 - **New projects name themselves** after what their first recording filmed.
 
 ### Export
@@ -330,6 +334,7 @@ cannot be opened by an older one.
 | T | Add a title card |
 | A | Annotate the video at the playhead |
 | F | Full-screen preview |
+| Hold Space and drag | Slide the timeline |
 | C | Crop the selected clip |
 | ⌘B | Split at the playhead |
 | ⌥⌘T | Add a caption at the playhead |
